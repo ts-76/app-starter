@@ -23,16 +23,16 @@
     "lint:secrets": "secretlint \"**/*\""
   },
   "dependencies": {
-    "hono": "4.12.32",
+    "hono": "4.13.16",
     "isbot": "^5.2.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router": "^8.3.0"
+    "react-router": "^8.5.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.50.0",
+    "@cloudflare/vite-plugin": "^1.72.3",
     "@hono/cli": "^0.1.10",
-    "@react-router/dev": "^8.3.0",
+    "@react-router/dev": "^8.5.1",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.3",
@@ -41,9 +41,9 @@
     "secretlint": "13.1.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.2.0",
-    "vite-plus": "0.2.6",
-    "wrangler": "4.118.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0",
+    "wrangler": "4.176.0"
   },
   "devEngines": {
     "packageManager": {

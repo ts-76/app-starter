@@ -164,7 +164,7 @@
 2. ブラウザー上の発行・管理画面も必要な場合だけ`hono-door-ui`を案内する。
 3. 公開用routeをCloudflare Accessの外、管理用routeをAccessの内側に置けるか確認する。
 4. 利用者が導入を選択するまで、依存関係、Durable Objects binding、秘密値を追加しない。
-5. Skill内のBunまたはpnpmコマンドは、このプロジェクトではnpmへ読み替える。
+5. Skill内のBunまたはnpmコマンドは、このプロジェクトではpnpmへ読み替える。
 
 ## 9. 完了報告
 

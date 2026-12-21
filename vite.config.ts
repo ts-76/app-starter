@@ -79,6 +79,7 @@ export default defineConfig(({ mode }) => ({
       '.agents/skills/**',
       '.claude/skills/**',
       'pnpm-lock.yaml',
+      'worker-configuration.d.ts',
     ],
   },
   test: {

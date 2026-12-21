@@ -58,6 +58,7 @@ describe('Lunch Vote Worker', () => {
     const response = await app.request(
       '/app/api/lunch-options',
       {},
+      // oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment -- D1 is provided by Workers. Only prepare().all() is needed in this test.
       { ...baseBindings, DB: database },
     )
 
