@@ -37,7 +37,7 @@ describe('Workers Builds bundle', () => {
     expect(viteConfig).toContain("viteEnvironment: { name: 'ssr' }")
     expect(viteConfig).toContain('reactRouter()')
     expect(viteConfig).toContain('tailwindcss()')
-    expect(deployScript).toContain("['exec', '--', 'react-router', 'build']")
+    expect(deployScript).toContain("['exec', 'react-router', 'build']")
     expect(deployScript).toContain('runWrangler(deployArgs, config.accountId)')
     expect(deployScript).not.toContain('runWrangler(withConfig(deployArgs')
   })

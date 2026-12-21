@@ -54,14 +54,14 @@ function runCommand(command: string, args: string[], environment = process.env):
 
 function runWrangler(args: string[], accountId?: string): void {
   const environment = accountId ? { ...process.env, CLOUDFLARE_ACCOUNT_ID: accountId } : process.env
-  runCommand('npm', ['exec', '--', 'wrangler', ...args], environment)
+  runCommand('pnpm', ['exec', 'wrangler', ...args], environment)
 }
 
 function runReactRouterBuild(configFile: string | undefined): void {
   const environment = configFile
     ? { ...process.env, CLOUDFLARE_VITE_WRANGLER_CONFIG_PATH: configFile }
     : process.env
-  runCommand('npm', ['exec', '--', 'react-router', 'build'], environment)
+  runCommand('pnpm', ['exec', 'react-router', 'build'], environment)
 }
 
 function deploymentConfig(customDomainEnabled: boolean): string | undefined {

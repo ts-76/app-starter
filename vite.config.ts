@@ -78,7 +78,7 @@ export default defineConfig(({ mode }) => ({
       'coverage/**',
       '.agents/skills/**',
       '.claude/skills/**',
-      'package-lock.json',
+      'pnpm-lock.yaml',
     ],
   },
   test: {

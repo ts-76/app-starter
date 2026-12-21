@@ -38,20 +38,20 @@ function supportsNodeVersion(version: string): boolean {
   return major === 24 && typeof minor === 'number' && minor >= 18
 }
 
-function supportsNpmVersion(version: string): boolean {
+function supportsPnpmVersion(version: string): boolean {
   const [major] = version.replace(/^v/, '').split('.').map(Number)
-  return typeof major === 'number' && major >= 11
+  return typeof major === 'number' && major === 12
 }
 
 function main(): void {
   const nodeVersion = process.version
   record('node', supportsNodeVersion(nodeVersion), nodeVersion)
 
-  const npmVersion = commandVersion('npm')
+  const pnpmVersion = commandVersion('pnpm')
   record(
-    'npm',
-    Boolean(npmVersion && supportsNpmVersion(npmVersion)),
-    npmVersion ?? 'npm 11以上が必要です',
+    'pnpm',
+    Boolean(pnpmVersion && supportsPnpmVersion(pnpmVersion)),
+    pnpmVersion ?? 'pnpm 12.21.0が必要です',
   )
 
   const ghVersion = commandVersion('gh')

@@ -11,7 +11,7 @@ type WranglerWhoami = {
 }
 
 export function getWranglerAccounts(): WranglerAccount[] {
-  const result = run('npm', ['exec', '--', 'wrangler', 'whoami', '--json'])
+  const result = run('pnpm', ['exec', 'wrangler', 'whoami', '--json'])
 
   if (result.status !== 0) {
     return []

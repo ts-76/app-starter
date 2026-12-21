@@ -13,13 +13,14 @@
     "lint:fix": "vp lint . --fix",
     "format": "vp fmt . --write",
     "format:check": "vp fmt . --check",
-    "secretlint": "secretlint \"**/*\"",
-    "preview": "npm run build && vite preview",
+    "secretlint": "pnpm run lint:secrets",
+    "preview": "pnpm run build && vite preview",
     "test": "vp test",
     "test:watch": "vp test watch",
     "typecheck": "react-router typegen && vp check --no-fmt --no-lint",
     "check": "react-router typegen && vp check && secretlint \"**/*\" && vp test",
-    "typegen": "wrangler types --strict-vars false && react-router typegen"
+    "typegen": "wrangler types --strict-vars false && react-router typegen",
+    "lint:secrets": "secretlint \"**/*\""
   },
   "dependencies": {
     "hono": "4.12.32",
@@ -32,28 +33,22 @@
     "@cloudflare/vite-plugin": "^1.50.0",
     "@hono/cli": "^0.1.10",
     "@react-router/dev": "^8.3.0",
-    "@secretlint/secretlint-rule-preset-recommend": "^13.0.4",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
-    "secretlint": "^13.0.4",
+    "secretlint": "13.1.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vite": "^8.2.0",
     "vite-plus": "0.2.6",
     "wrangler": "4.118.0"
   },
-  "overrides": {
-    "@hono/node-server": "2.0.12",
-    "fast-uri": "3.1.4",
-    "js-yaml": "4.3.0",
-    "vite": "^8.2.0"
-  },
   "devEngines": {
     "packageManager": {
-      "name": "npm",
-      "version": ">=11",
+      "name": "pnpm",
+      "version": "12.21.0",
       "onFail": "error"
     },
     "runtime": {
@@ -63,10 +58,9 @@
     }
   },
   "engines": {
-    "node": ">=24.18 <25",
-    "npm": ">=11"
+    "node": ">=24.18 <25"
   },
-  "packageManager": "npm@11.16.0",
+  "packageManager": "pnpm@12.21.0",
   "cloudflare": {
     "bindings": {
       "DB": {

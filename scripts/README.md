@@ -2,26 +2,26 @@
 
 ## Workers Buildsだけが本番へデプロイする
 
-`npm run deploy`と`npm run deploy:builds`は同じ安全なデプロイスクリプトを実行します。次の条件を
+`pnpm run deploy`と`pnpm run deploy:builds`は同じ安全なデプロイスクリプトを実行します。次の条件を
 すべて満たさない限り、本番デプロイは始まりません。
 
 - `WORKERS_CI=1`
 - production branchが`main`
 - Workers BuildsのBuild UUIDが存在する
 
-Workers BuildsにはBuild commandを`npm run check`、Deploy commandを`npm run deploy:builds`として
+Workers BuildsにはBuild commandを`pnpm run check`、Deploy commandを`pnpm run deploy:builds`として
 設定します。デプロイ処理はVite production build、D1 migration、Worker更新の順に実行し、
 最後にdeployment statusを確認します。ローカルではdry-runだけを実行できます。
 
 ```sh
-npm run deploy -- --dry-run
+pnpm run deploy --dry-run
 ```
 
 ## 設定を確認する
 
 ```sh
-npm run infra:check
-npm run doctor
+pnpm run infra:check
+pnpm run doctor
 ```
 
 `infra:check`は資格情報を使わず、Custom DomainとAccessの設定を検証します。両方とも未設定なら、
@@ -31,7 +31,7 @@ MCP管理対象のないデフォルト構成として正常終了します。�
 `doctor`は外部サービスへ接続せず、次のローカル状態を確認します。
 
 - Node.jsがこのプロジェクトの対応versionであること
-- npmがversion 11以上であること
+- pnpmがversion 12.21.0であること
 - projectにWrangler packageがインストールされていること
 - `config/cloudflare/production.json`とAccess用CSVが正しいこと
 - Git repository内で実行していること

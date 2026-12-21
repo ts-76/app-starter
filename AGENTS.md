@@ -36,16 +36,16 @@
 
 ## 3. 変更先の選択
 
-| 依頼内容                          | 主な変更先                                        | 追加作業                        |
-| --------------------------------- | ------------------------------------------------- | ------------------------------- |
-| 画面、文言、操作、見た目          | `app/routes`、`app/root.tsx`、`app/app.css`       | 画面とSSRの動作を確認する       |
-| API、middleware、サーバー処理     | `src/routes`、`src/services`、`src/hono-app.ts`   | API testを追加または更新する    |
-| 保存データの構造                  | `migrations`                                      | 新しいmigrationを追加する       |
-| Worker、D1、外部サービスとの接続  | `wrangler.jsonc`                                  | `npm run typegen`を実行する     |
-| Custom DomainとAccessの希望状態   | `config/cloudflare/production.json`               | `npm run infra:check`を実行する |
-| Accessを許可するメールアドレス    | `config/access/production.csv`                    | 下記のMCP手順に従う             |
-| AIエージェントの共通ルール        | `AGENTS.md`                                       | `CLAUDE.md`へ規則を複製しない   |
-| CodexとClaude Codeが参照するSkill | `.agents/skills`と`.claude/skills`のsymbolic link | 両方から参照できるか確認する    |
+| 依頼内容                          | 主な変更先                                        | 追加作業                         |
+| --------------------------------- | ------------------------------------------------- | -------------------------------- |
+| 画面、文言、操作、見た目          | `app/routes`、`app/root.tsx`、`app/app.css`       | 画面とSSRの動作を確認する        |
+| API、middleware、サーバー処理     | `src/routes`、`src/services`、`src/hono-app.ts`   | API testを追加または更新する     |
+| 保存データの構造                  | `migrations`                                      | 新しいmigrationを追加する        |
+| Worker、D1、外部サービスとの接続  | `wrangler.jsonc`                                  | `pnpm run typegen`を実行する     |
+| Custom DomainとAccessの希望状態   | `config/cloudflare/production.json`               | `pnpm run infra:check`を実行する |
+| Accessを許可するメールアドレス    | `config/access/production.csv`                    | 下記のMCP手順に従う              |
+| AIエージェントの共通ルール        | `AGENTS.md`                                       | `CLAUDE.md`へ規則を複製しない    |
+| CodexとClaude Codeが参照するSkill | `.agents/skills`と`.claude/skills`のsymbolic link | 両方から参照できるか確認する     |
 
 `config/access/production.csv`がない場合は、
 `config/access/production.example.csv`から作成する。許可対象を推測して追加しない。
@@ -71,13 +71,13 @@
 
 ### 必須検査
 
-| 変更内容                   | 必須コマンド                                            |
-| -------------------------- | ------------------------------------------------------- |
-| コード、test、依存関係     | `npm run check`                                         |
-| `wrangler.jsonc`           | `npm run typegen`、`npm run check`                      |
-| Cloudflare希望状態         | `npm run infra:check`                                   |
-| 本番用bundleに影響する変更 | `npm run build`                                         |
-| デプロイ前                 | `npm run check`、`npm run infra:check`、`npm run build` |
+| 変更内容                   | 必須コマンド                                               |
+| -------------------------- | ---------------------------------------------------------- |
+| コード、test、依存関係     | `pnpm run check`                                           |
+| `wrangler.jsonc`           | `pnpm run typegen`、`pnpm run check`                       |
+| Cloudflare希望状態         | `pnpm run infra:check`                                     |
+| 本番用bundleに影響する変更 | `pnpm run build`                                           |
+| デプロイ前                 | `pnpm run check`、`pnpm run infra:check`、`pnpm run build` |
 
 検査を実行できない場合は、未実行のコマンド、理由、残るリスクを報告する。
 
@@ -117,8 +117,8 @@
 
 1. 利用者が検索登録を許可したことを確認する。
 2. `wrangler.jsonc`の`ALLOW_INDEXING`を`true`へ変更する。
-3. `npm run typegen`を実行する。
-4. `npm run check`を実行する。
+3. `pnpm run typegen`を実行する。
+4. `pnpm run check`を実行する。
 5. 検索公開が有効になることを完了報告へ記載する。
 
 ## 7. Cloudflare Access管理

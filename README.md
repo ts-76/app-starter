@@ -70,7 +70,7 @@ flowchart LR
 | Access設定の重複や誤変更         | Git上の希望状態とMCPで取得した現在値を比較し、承認された差分だけ反映する |
 | 秘密情報の漏えい                 | `.env`やAPIトークンを会話、ログ、Issue、commitへ記載しない               |
 | D1のデータ消失                   | テーブルや列の削除は通常変更と分け、影響と復旧方法を確認してから実行する |
-| 依存パッケージ経由の攻撃         | 公開後7日未満のpackageとinstall scriptをnpm設定で拒否する                |
+| 依存パッケージ経由の攻撃         | 公開後3日未満のpackageとinstall scriptをpnpm設定で拒否する               |
 | Access設定前の検索流入           | 初期状態では検索登録とクローラー巡回を拒否する                           |
 | AIエージェントごとの手順の違い   | `AGENTS.md`を正本とし、CodexとClaude Codeから共通スキルを参照する        |
 | 検査されていないコードの見落とし | ローカル検査に加え、GitHub ActionsのCIでも品質とセキュリティを確認する   |
@@ -91,12 +91,12 @@ flowchart LR
 
 ### ローカルで確認する
 
-Node.js 24.18以上25未満、npm 11以上、Gitを使います。
+Node.js 24.18以上25未満、pnpm 12.21.0、Gitを使います。
 
 ```sh
-npm ci
-npm exec -- wrangler d1 migrations apply DB --local
-npm run dev
+pnpm install --frozen-lockfile
+pnpm exec wrangler d1 migrations apply DB --local
+pnpm run dev
 ```
 
 ブラウザーで`http://localhost:5173/app`を開くと、現在のサンプルアプリを確認できます。
@@ -156,8 +156,8 @@ Wranglerへ切り替えません。
 実行してからデプロイします。
 
 ```sh
-npm run typegen
-npm run check
+pnpm run typegen
+pnpm run check
 ```
 
 AIエージェントへ「この画面を社内メンバーだけに公開したい」と伝えると、MCPから現在値を読み、
@@ -171,14 +171,14 @@ Git上の希望状態との差分を提示します。追加や更新は差分�
 ## 変更は自動検査してから公開する
 
 ```sh
-npm run check
-npm run infra:check
-npm run build
+pnpm run check
+pnpm run infra:check
+pnpm run build
 ```
 
-`npm run check`はformat、lint、型検査、secretlint、testをまとめて実行します。
-`npm run infra:check`はCloudflareへ接続せず、Custom DomainとAccessの設定を検査します。
-`npm run build`は本番用のWorkerとReact画面を生成します。
+`pnpm run check`はformat、lint、型検査、secretlint、testをまとめて実行します。
+`pnpm run infra:check`はCloudflareへ接続せず、Custom DomainとAccessの設定を検査します。
+`pnpm run build`は本番用のWorkerとReact画面を生成します。
 
 GitHub ActionsのCIは、`main`へのpushとPull Requestを対象に品質検査を実行します。依存関係の監査も
 自動実行し、Pull RequestではOSV ScannerとSemgrepが変更差分のセキュリティ問題を調べます。
@@ -187,8 +187,8 @@ GitHub ActionsのCIは、`main`へのpushとPull Requestを対象に品質検査
 成功した場合だけD1 migrationとWorkerのデプロイへ進みます。CIとWorkers Buildsの両方で確認するため、
 ローカル環境だけでは見つからなかった問題にも気づけます。
 
-依存関係のインストールでは、`.npmrc`により公開後7日未満のパッケージと依存パッケージの
-install scriptを拒否します。必要な処理は`npm run`から明示的に実行します。
+依存関係のインストールでは、`pnpm-workspace.yaml`により公開後3日未満のパッケージと依存パッケージの
+install scriptを拒否します。必要な処理は`pnpm run`から明示的に実行します。
 
 ## 困ったときは目的をそのままAIエージェントへ伝える
 
@@ -206,3 +206,9 @@ install scriptを拒否します。必要な処理は`npm run`から明示的に
 | `ALLOW_INDEXING` | 検索登録とクローラー巡回を許可するか決めるWorker設定             |
 | Git上の希望状態  | Custom DomainやAccessをどう設定したいかを記録した設定ファイル    |
 | Skill            | 特定の作業でAIエージェントが参照する、プロジェクト内の手順と知識 |
+
+## 開発時のチェック
+
+pnpm 12.21.0 で `pnpm install --frozen-lockfile` を実行します。依存パッケージの新しいバージョンは公開から3日後に採用でき、インストール時のスクリプトは無効です。
+
+`pnpm run check` でまとめて検査します。個別に実行する場合は `pnpm run lint:secrets`（Secretlint）、`pnpm run lint`（Oxlint）、`pnpm run format:check`（Oxfmt）を使います。`pnpm run format` で整形できます。
