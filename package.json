@@ -23,7 +23,7 @@
     "lint:secrets": "secretlint \"**/*\""
   },
   "dependencies": {
-    "hono": "4.13.16",
+    "hono": "4.13.26",
     "isbot": "^5.2.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
